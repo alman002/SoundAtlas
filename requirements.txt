@@ -1,0 +1,3 @@
+# Offline demo and unit/integration tests. Python 3.12 is the reference.
+numpy==2.3.5
+scipy==1.17.0

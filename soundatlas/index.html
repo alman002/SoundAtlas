@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SoundAtlas · Acoustic field lab</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap h">
+        <a href="/" class="word"><i aria-hidden="true">∿</i> SoundAtlas</a
+        ><span class="unit">FIELD LAB <b> / </b> 002</span
+        ><span class="online"><b></b> LOCAL SESSION</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="eyebrow"><span></span> ACOUSTIC FIELD NOTES</div>
+      <div class="hero">
+        <div>
+          <h1>Listen to the <em>everyday.</em></h1>
+          <p>
+            Read an environmental sound as a spectrogram, then see how a small
+            neural network classifies it.
+          </p>
+        </div>
+        <div class="stamp">ESC—10<br /><small>CLASSIFICATION STUDY</small></div>
+      </div>
+      <section class="lab">
+        <article class="viewer">
+          <div class="panelhead">
+            <div>
+              <div class="over">01 / SIGNAL VIEW</div>
+              <h2>Mel spectrogram</h2>
+            </div>
+            <span class="tag">16 kHz · mono</span>
+          </div>
+          <div class="plot">
+            <span class="axis">MEL BAND</span>
+            <div class="cwrap">
+              <canvas
+                id="spec"
+                aria-label="Log-mel spectrum, low frequencies at bottom"
+                role="img"
+              ></canvas>
+              <div class="ticks">
+                <span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span
+                ><span>4 s</span><span>5 s</span>
+              </div>
+            </div>
+          </div>
+          <div class="clip">
+            <div>
+              <span id="clipname">ESC-10 field recording</span
+              ><small id="clipinfo">Loading example…</small>
+            </div>
+            <audio
+              id="player"
+              controls
+              preload="metadata"
+              src="/example.wav"
+            ></audio>
+          </div>
+        </article>
+        <article class="results">
+          <div class="over">02 / IDENTIFICATION</div>
+          <h2>Model readout</h2>
+          <div id="rank" aria-live="polite"></div>
+          <p class="hint">
+            Scores rank ten known classes. They are not calibrated probabilities
+            or an unknown-sound detector.
+          </p>
+        </article>
+      </section>
+      <section class="actions">
+        <div>
+          <strong>Inspect a recording</strong
+          ><span
+            >PCM WAV · mono or stereo · up to 10 s / 8 MiB · first 5 s
+            analyzed</span
+          >
+        </div>
+        <div class="btnrow">
+          <button id="demo">Reset example</button
+          ><label class="accent" for="file">Choose WAV <b>↗</b></label
+          ><input id="file" type="file" accept=".wav,audio/wav,audio/x-wav" />
+        </div>
+      </section>
+      <p role="status" id="status">Audio stays on this device.</p>
+      <section class="bench">
+        <div class="over">03 / EVALUATION</div>
+        <div class="panelhead">
+          <h2>Field benchmark</h2>
+          <span class="tag">Five official folds</span>
+        </div>
+        <div class="stats" id="stats"></div>
+        <details>
+          <summary>Explore all ten classes and the confusion matrix</summary>
+          <div class="scroll"><table id="classes"></table></div>
+          <div class="scroll"><table id="matrix"></table></div>
+        </details>
+      </section>
+      <footer>
+        SoundAtlas / Environmental audio laboratory
+        <span>Offline · ESC-10 / K. J. Piczak</span>
+      </footer>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

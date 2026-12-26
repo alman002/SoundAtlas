@@ -1,0 +1,4 @@
+-r requirements.txt
+librosa==0.11.0
+scikit-learn==1.8.0
+# Install torch==2.8.0 separately (official CPU wheel on Linux; see README).

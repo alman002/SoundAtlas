@@ -118,7 +118,7 @@ python -m pip install -r requirements.txt
 OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -v
 ```
 
-CI runs tests and boots the demo on Linux and macOS, then packages the verified source as a downloadable workflow artifact. To recreate the **real browser screenshot**, install Playwright and Chromium, start in this directory, then run `python -m scripts.screenshot`; set `CHROMIUM_PATH` to an installed Chromium if desired. The script checks upload, invalid input, reset, matrix interaction and narrow viewport behavior.
+Push and pull request CI runs tests and boots the demo on Linux, then packages the verified source as a downloadable workflow artifact. An optional hosted macOS check can be launched manually using the workflow's include_macos input; its scheduling depends on runner availability. The 17 tests and a clean-clone demo were independently verified natively on an Apple Silicon MacBook Air M4 (Python 3.12.16); the original hosted macOS job remained queued, so no hosted Apple pass is claimed. To recreate the **real browser screenshot**, install Playwright and Chromium, start in this directory, then run `python -m scripts.screenshot`; set `CHROMIUM_PATH` to an installed Chromium if desired. The script checks upload, invalid input, reset, matrix interaction and narrow viewport behavior.
 
 ## Limits and credit
 

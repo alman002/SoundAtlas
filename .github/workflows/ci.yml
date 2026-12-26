@@ -4,13 +4,20 @@ on:
     branches: [main]
     tags: ["v*"]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      include_macos:
+        description: "Also run the hosted Apple check (runner availability required)"
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: read
 jobs:
   verify:
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: ${{ fromJSON(inputs.include_macos && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
     runs-on: ${{ matrix.os }}
     env:
       OPENBLAS_NUM_THREADS: "1"
